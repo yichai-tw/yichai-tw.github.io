@@ -3,7 +3,7 @@
     "title": "宜加寵物生活館分店資訊",
     "description": "包含各分店的地址、聯絡方式及GPS座標資訊",
     "version": "1.1",
-    "created_date": "2026-01-27 12:38:29",
+    "created_date": "2026-12-01 18:26:58",
     "total_stores": 16
   },
   "store_index": {
@@ -640,10 +640,6 @@
         "friday": "11:00-22:00",
         "saturday": "11:00-22:00",
         "sunday": "11:00-22:00"
-      },
-      "temporary_closure": {
-        "active": true,
-        "note": "11/21 起暫停營業，搬遷整理中，預計 12 月起於新址營業"
       },
       "google_business_url": "",
       "google_business_short_url": "https://maps.app.goo.gl/iUF2cbKvcvYo4qat7"

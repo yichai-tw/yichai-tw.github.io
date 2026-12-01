@@ -102,7 +102,7 @@ yichai_pet_branches:
       friday:    "11:00-22:00"
       saturday:  "11:00-22:00"
       sunday:    "11:00-22:00"
-    summary: { weekly_closed_on: null, services: { grooming: false }, temporary_closure: "11/21 起暫停營業，搬遷整理中，預計 12 月起於新址營業" }
+    summary: { weekly_closed_on: null, services: { grooming: false } }
 
   - branch_name: "明志(泰山)店"
     brand_full_name: "宜加寵物生活館_明志(泰山)店"
