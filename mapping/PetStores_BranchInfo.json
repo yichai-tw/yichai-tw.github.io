@@ -124,7 +124,10 @@
         "sunday": "11:30-22:30"
       },
       "google_business_url": "https://www.google.com/maps/place/%E5%AE%9C%E5%8A%A0%E5%AF%B5%E7%89%A9%E7%94%9F%E6%B4%BB%E9%A4%A8_%E5%85%A7%E6%B9%96%E5%BA%97/@25.0846883,121.5921283,17z/data=!3m2!4b1!5s0x3442aced65b0e45b:0x73477ead5e2a35db!4m6!3m5!1s0x3442aced65738857:0x4a90e5c0bb942035!8m2!3d25.0846835!4d121.5947032!16s%2Fg%2F12cnxq_83?coh=277535&entry=tts&g_ep=EgoyMDI2MDEyMS4wIPu8ASoKLDEwMDc5MjA3M0gBUAM%3D&skid=6ad15ee7-bcd8-4aaa-8a3d-a4bc27421ffd",
-      "google_business_short_url": "https://reurl.cc/laKQzv"
+      "google_business_short_url": "https://reurl.cc/laKQzv",
+      "permanent_closure": {
+        "last_business_day": "2026-12-21"
+      }
     },
     {
       "store_name": "中正",

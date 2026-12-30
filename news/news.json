@@ -1,5 +1,15 @@
 [
   {
+    "id": "neihu-store-closure",
+    "title": "內湖店結束營業公告｜最後營業日 12/21",
+    "type": "operation",
+    "date": "2026-12-30",
+    "pinned": true,
+    "excerpt": "宜加寵物生活館內湖店已於 2026 年 12 月 21 日結束營業，感謝您一路以來的支持。",
+    "content": "posts/2026-12-30_neihu-store-closure.md",
+    "autoExpand": false
+  },
+  {
     "id": "wugu-chengtai-store-relocation",
     "title": "五股成泰店搬遷公告｜11/26（四）新址開幕",
     "type": "operation",

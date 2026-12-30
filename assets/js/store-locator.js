@@ -94,12 +94,11 @@
         const fullAddress = store.location?.full_address || `${city}${store.location?.address || ''}`;
         const weeklyHours = store.business_hours || null;
         const specialHours = store.special_hours || null;
+        const lastBusinessDay = store.permanent_closure?.last_business_day;
         const temporaryClosure = store.temporary_closure?.active === true
           ? store.temporary_closure
           : null;
-        const hours = temporaryClosure
-          ? { isClosedAllDay: true, rawText: '暫停營業' }
-          : resolveTodayHours(weeklyHours, specialHours, now);
+        const closureStatus = lastBusinessDay ? '● 結束營業' : temporaryClosure ? '● 搬遷整理中' : '';
         return {
           id: normalizeStoreName(store.store_name),
           name: `${store.store_name}店`,
@@ -111,11 +110,12 @@
           phoneDigits: (store.contact?.supplies_phone || '').replace(/[^\d]/g, ''),
           weeklyHours,
           specialHours,
-          status: temporaryClosure
-            ? { text: '● 搬遷整理中', className: 'status-closed', isOpen: false }
-            : getStatus(hours, now),
+          status: closureStatus
+            ? { text: closureStatus, className: 'status-closed', isOpen: false }
+            : getStatus(resolveTodayHours(weeklyHours, specialHours, now), now),
+          lastBusinessDay,
           temporaryClosure,
-          hasGrooming: store.services?.grooming === true,
+          hasGrooming: !lastBusinessDay && store.services?.grooming === true,
           mapUrl: store.google_business_short_url || store.google_business_url || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress)}`,
           mapEmbedUrl: (coordinates.latitude && coordinates.longitude)
             ? `https://www.google.com/maps?q=${coordinates.latitude},${coordinates.longitude}&hl=zh-TW&z=15&output=embed`
@@ -149,6 +149,8 @@
         const groomingMatch = !activeFilters.groomingOnly || store.hasGrooming;
         return cityMatch && openMatch && groomingMatch;
       }).sort((a, b) => {
+        const closureOrder = Number(Boolean(a.lastBusinessDay)) - Number(Boolean(b.lastBusinessDay));
+        if (closureOrder) return closureOrder;
         if (userLat && userLng) return calculateDistance(userLat, userLng, a.lat, a.lng) - calculateDistance(userLat, userLng, b.lat, b.lng);
         return a.city.localeCompare(b.city, 'zh-TW');
       });
@@ -174,8 +176,9 @@
     }
 
     function renderStoreCard(store, isActive) {
-      const hoursList = buildWeeklyHoursList(store.weeklyHours, store.specialHours);
-      const closureNotice = store.temporaryClosure
+      const closureNotice = store.lastBusinessDay
+        ? `<p class="mt-3 text-sm text-gray-600">最後營業日：<time datetime="${store.lastBusinessDay}">${store.lastBusinessDay.replaceAll('-', '/')}</time></p>`
+        : store.temporaryClosure
         ? `<div class="mt-3 rounded-lg bg-orange-50 px-4 py-3 text-sm font-bold text-[#C65D1A]"><i class="fas fa-truck-moving mr-2"></i>${store.temporaryClosure.note}</div>`
         : '';
       return `
@@ -188,15 +191,19 @@
             <div class="card-info-item"><i class="fas fa-map-marker-alt"></i> 
               <a href="${store.mapUrl}" target="_blank" class="address-link">${store.address} <i class="fas fa-location-arrow icon-inline"></i></a>
             </div>
-            <div class="card-info-item"><i class="fas fa-phone-alt"></i> 
-              <a href="tel:${store.phoneDigits}" class="text-[#DF7621] font-bold">${store.phone}</a>
-            </div>
+            ${store.lastBusinessDay ? '' : `
+              <div class="card-info-item"><i class="fas fa-phone-alt"></i>
+                <a href="tel:${store.phoneDigits}" class="text-[#DF7621] font-bold">${store.phone}</a>
+              </div>
+            `}
           </div>
           ${closureNotice}
-          <details class="card-hours-details">
-            <summary>營業時間 (點擊展開)</summary>
-            <ul class="card-hours-list">${hoursList}</ul>
-          </details>
+          ${store.lastBusinessDay ? '' : `
+            <details class="card-hours-details">
+              <summary>營業時間 (點擊展開)</summary>
+              <ul class="card-hours-list">${buildWeeklyHoursList(store.weeklyHours, store.specialHours)}</ul>
+            </details>
+          `}
         </div>
       `;
     }
@@ -320,7 +327,12 @@
     const hasLocation = userLat && userLng;
 
     // 計算距離並排序
-    let sortedStores = [...allStores];
+    const sortedStores = allStores.filter(store => !store.lastBusinessDay);
+    if (sortedStores.length === 0) {
+      if (nearestContainer) nearestContainer.textContent = '目前沒有提供服務的門市據點';
+      if (otherContainer) otherContainer.replaceChildren();
+      return;
+    }
     if (hasLocation) {
       sortedStores.forEach(s => s.distance = calculateDistance(userLat, userLng, s.lat, s.lng));
       sortedStores.sort((a, b) => a.distance - b.distance);
@@ -372,7 +384,6 @@
     }
 
     if (otherContainer) {
-      // 顯示所有門市（或前 16 間）作為小卡片展示數量
       const showStores = sortedStores.slice(1);
       otherContainer.innerHTML = `
         <div class="grid grid-cols-3 md:grid-cols-3 lg:grid-cols-5 gap-2 md:gap-4 mt-10">
@@ -443,7 +454,7 @@
           },
           err => {
             console.warn('Geolocation failed:', err.message);
-            // 定位失敗時，若有舊快取(不論多久)也拿來用，總比顯示預設的內湖店好
+            // 定位失敗時，若有舊快取則用於門市排序
             if (cachedLat && cachedLng) {
               renderStoresPage(stores, parseFloat(cachedLat), parseFloat(cachedLng));
               renderHomepageStores(stores, parseFloat(cachedLat), parseFloat(cachedLng));

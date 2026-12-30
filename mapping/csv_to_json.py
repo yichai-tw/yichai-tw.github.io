@@ -77,6 +77,10 @@ def csv_to_json(csv_file_path, json_file_path):
                 "google_business_short_url": row.get('google_business_short_url', '')
             }
 
+            last_business_day = (row.get('last_business_day') or '').strip()
+            if last_business_day:
+                store_data["permanent_closure"] = {"last_business_day": last_business_day}
+
             # 搬遷、整修等期間的臨時停業資訊
             temporary_closed = (row.get('temporary_closed') or 'false').lower() == 'true'
             if temporary_closed:
