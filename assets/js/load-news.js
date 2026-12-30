@@ -138,9 +138,9 @@
           <div class="flex flex-wrap items-center gap-2 mb-4">
             ${pinnedBadge}
             <span class="badge-${typeClass} px-2 py-0.5 rounded text-xs font-medium">${typeLabel}</span>
-            <time class="text-gray-400 text-sm ml-auto">${item.date}</time>
+            <time datetime="${item.date}" class="text-gray-400 text-sm ml-auto">${item.date}</time>
           </div>
-          <h3 class="text-xl md:text-2xl font-bold text-gray-800 mb-4">${item.title}</h3>
+          <h2 class="text-xl md:text-2xl font-bold text-gray-800 mb-4">${item.title}</h2>
           <div class="excerpt-container">
             <p class="text-gray-600 leading-relaxed excerpt-text">${item.excerpt}</p>
           </div>

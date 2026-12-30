@@ -330,3 +330,82 @@
   padding: 40px 20px;
   color: #6b7280;
 }
+
+/* 門市總覽表格 */
+.store-directory {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 20px 72px;
+}
+
+.store-directory h2 {
+  font-size: 1.75rem;
+  color: #1F2937;
+  margin-bottom: 12px;
+}
+
+.store-directory a {
+  color: var(--primary-dark);
+  white-space: nowrap;
+}
+
+.store-directory-table {
+  width: 100%;
+  margin-top: 24px;
+  border-collapse: collapse;
+}
+
+.store-directory-table th,
+.store-directory-table td {
+  padding: 14px 12px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.store-directory-table thead th {
+  border-bottom: 2px solid var(--primary-color);
+}
+
+.store-directory-table tbody th {
+  white-space: nowrap;
+  color: #1F2937;
+}
+
+.store-directory-note {
+  margin-top: 16px;
+  color: #4B5563;
+}
+
+@media (max-width: 767px) {
+  .store-directory-table thead {
+    display: none;
+  }
+
+  .store-directory-table tr {
+    display: block;
+    padding: 16px 0;
+    border-bottom: 1px solid #E5E7EB;
+  }
+
+  .store-directory-table tbody th,
+  .store-directory-table td {
+    display: block;
+    padding: 3px 0;
+    border: 0;
+  }
+
+  .store-directory-table tbody th {
+    font-size: 1.15rem;
+  }
+
+  .store-directory-table td {
+    display: grid;
+    grid-template-columns: 5.5em 1fr;
+  }
+
+  .store-directory-table td::before {
+    content: attr(data-label);
+    color: #64748B;
+  }
+}

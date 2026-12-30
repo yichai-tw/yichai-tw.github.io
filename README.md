@@ -28,6 +28,7 @@
 │   │   ├── 📂 news           # 最新消息文章圖片
 │   │   │   ├── 🖼️ 2026_cny_operation_notice.webp
 │   │   │   └── 🖼️ 2026_wugu-chengtai-store-relocation.webp
+│   │   ├── 📂 og             # 社群分享圖 (SVG 原始檔與 JPG 輸出)
 │   │   └── 🖼️ yichai-petshop-logo.png
 │   └── 📂 js                # JavaScript 檔案
 │       ├── 🟨 load-footer.js # 動態載入頁尾腳本
@@ -147,6 +148,15 @@
    - `id`: 唯一識別碼（用於錨點連結）。
    - `pinned`: 設定為 `true` 則該公告將始終位於列表最上方。
    - `type`: 分類標籤 (`operation`, `event`, `system`, `general`)。
+
+### SEO 與 GEO（生成式引擎優化）
+
+門市、品牌與公告由 JavaScript 載入，不執行 JavaScript 的搜尋與 AI 爬蟲讀不到，因此以腳本將同一份資料寫入 HTML。
+
+1. **更新靜態內容**：修改門市、品牌或 `news.json` 後執行 `python scripts/build_seo.py`，會更新各頁 `<!-- SEO:... -->` 區塊（JSON-LD、門市表、公告、FAQ）與 `llms.txt`。請勿手動編輯標記區塊。
+2. **檢查是否過期**：`python scripts/build_seo.py --check`。頁面標題與描述中的門市數為手寫，與資料不符時會列出位置。
+3. **更新分享圖**：編輯 `assets/images/og/og-image.svg` 後執行 `python scripts/build_og_image.py`，輸出 1200×630 的 `og-image.jpg`（需 Chrome 或 Edge、Pillow，以及 Noto Serif TC 字體）。
+4. **更新 sitemap**：頁面內容有實質變動時，同步修改 `sitemap.xml` 的 `lastmod`。
 
 ## 📋 注意事項
 

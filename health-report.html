@@ -1,29 +1,123 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <!-- SEO Meta Tags -->
-    <title>一鍵毛孩健康小幫手 | 宜加寵物生活館</title>
-    <meta name="description" content="宜加寵物生活館為寵物飼料用品連鎖專賣。本工具為趣味小工具，輸入寵物資料即可生成年齡換算、健康度參考與飲食建議。">
-    <meta name="keywords" content="寵物健康,貓狗年齡,寵物體況,飼養建議,寵物健檢,宜加寵物">
-    <meta name="author" content="宜加寵物生活館">
-    
-    <!-- Open Graph Tags -->
-    <meta property="og:title" content="一鍵毛孩健康小幫手 | 宜加寵物生活館">
-    <meta property="og:description" content="宜加寵物生活館｜寵物飼料用品連鎖專賣。趣味小工具：30秒生成寵物健康報告。">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://yichai-tw.github.io/health-report.html">
-    <meta property="og:image" content="https://yichai-tw.github.io/assets/images/yichai-petshop-logo.png">
-    
-    <!-- Canonical URL -->
-    <link rel="canonical" href="https://yichai-tw.github.io/health-report.html">
-    
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="assets/images/yichai-petshop-logo.png">
-    
-    <!-- Tailwind CSS CDN -->
+  <meta charset="utf-8">
+  <title>毛孩健康小幫手｜貓狗年齡換算、每日熱量與飲水計算｜宜加寵物生活館</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="免費線上工具：輸入貓、狗、兔或倉鼠的年齡與體重，30 秒換算人類年齡，並取得每日熱量、乾糧與飲水參考區間及健康提醒。結果僅供參考，不取代獸醫診斷。">
+  <meta name="keywords" content="毛孩健康小幫手,貓咪年齡換算,狗狗年齡換算,寵物熱量計算,寵物飲水量,貓狗體況,BCS,兔子年齡,倉鼠年齡,宜加寵物">
+  <meta name="author" content="宜加寵物生活館">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://yichai-tw.github.io/health-report.html">
+  <link rel="icon" href="/yichai-petshop-logo.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="400x400" href="/assets/images/yichai-petshop-logo.png">
+
+  <!-- Open Graph / Facebook / LINE -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yichai-tw.github.io/health-report.html">
+  <meta property="og:title" content="毛孩健康小幫手｜貓狗年齡換算、每日熱量與飲水計算｜宜加寵物生活館">
+  <meta property="og:description" content="免費線上工具：輸入貓、狗、兔或倉鼠的年齡與體重，30 秒換算人類年齡，並取得每日熱量、乾糧與飲水參考區間及健康提醒。結果僅供參考，不取代獸醫診斷。">
+  <meta property="og:image" content="https://yichai-tw.github.io/assets/images/og/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="宜加寵物生活館 Logo 與「1999 年創立的新北市寵物用品連鎖店」字樣">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="宜加寵物生活館">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="毛孩健康小幫手｜貓狗年齡換算、每日熱量與飲水計算｜宜加寵物生活館">
+  <meta name="twitter:description" content="免費線上工具：輸入貓、狗、兔或倉鼠的年齡與體重，30 秒換算人類年齡，並取得每日熱量、乾糧與飲水參考區間及健康提醒。結果僅供參考，不取代獸醫診斷。">
+  <meta name="twitter:image" content="https://yichai-tw.github.io/assets/images/og/og-image.jpg">
+  <meta name="twitter:image:alt" content="宜加寵物生活館 Logo 與「1999 年創立的新北市寵物用品連鎖店」字樣">
+
+  <!-- 結構化資料 (JSON-LD)，由 scripts/build_seo.py 產生 -->
+  <!-- SEO:jsonld:start -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://yichai-tw.github.io/#organization",
+      "name": "宜加寵物生活館",
+      "url": "https://yichai-tw.github.io/",
+      "logo": "https://yichai-tw.github.io/assets/images/yichai-petshop-logo.png",
+      "email": "yichai.service@gmail.com",
+      "sameAs": [
+        "https://lin.ee/79ysbfnm"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://yichai-tw.github.io/#website",
+      "url": "https://yichai-tw.github.io/",
+      "name": "宜加寵物生活館",
+      "alternateName": "宜加寵物",
+      "inLanguage": "zh-Hant-TW",
+      "publisher": {
+        "@id": "https://yichai-tw.github.io/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://yichai-tw.github.io/health-report.html#webpage",
+      "url": "https://yichai-tw.github.io/health-report.html",
+      "name": "一鍵毛孩健康小幫手",
+      "inLanguage": "zh-Hant-TW",
+      "isPartOf": {
+        "@id": "https://yichai-tw.github.io/#website"
+      },
+      "publisher": {
+        "@id": "https://yichai-tw.github.io/#organization"
+      },
+      "mainEntity": {
+        "@id": "https://yichai-tw.github.io/health-report.html#app"
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://yichai-tw.github.io/health-report.html#app",
+      "name": "一鍵毛孩健康小幫手",
+      "url": "https://yichai-tw.github.io/health-report.html",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "需啟用 JavaScript",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "TWD"
+      },
+      "description": "免費的寵物健康報告工具，支援貓、狗、兔與倉鼠，提供年齡換算、健康度參考、飲食建議與健康提醒，不取代獸醫診斷。",
+      "provider": {
+        "@id": "https://yichai-tw.github.io/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://yichai-tw.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "毛孩健康小幫手",
+          "item": "https://yichai-tw.github.io/health-report.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+  <!-- SEO:jsonld:end -->
+
+  <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     
     <!-- Google Fonts -->
@@ -145,6 +239,9 @@
 <body class="bg-gray-50">
     <!-- Header Component Placeholder -->
     <div id="header-container"></div>
+    <!-- SEO:nav:start -->
+<noscript><nav aria-label="網站導覽"><ul><li><a href="./">首頁</a></li><li><a href="stores.html">門市據點</a></li><li><a href="news.html">最新消息</a></li><li><a href="health-report.html">毛孩健康小幫手</a></li><li><a href="contact.html">聯絡我們</a></li><li><a href="privacy.html">隱私權政策</a></li><li><a href="terms.html">使用條款</a></li></ul></nav></noscript>
+    <!-- SEO:nav:end -->
 
     <!-- Hero Section -->
     <section class="brand-orange text-white py-6 md:py-8">
@@ -500,49 +597,49 @@
 
         <!-- 功能說明區（圖示固定寬度、文字左對齊） -->
         <div class="bg-gradient-to-r from-orange-50 to-yellow-50 rounded-xl p-6 md:p-8 mb-8">
-            <h3 class="text-xl font-bold text-gray-800 mb-4 text-center">
+            <h2 class="text-xl font-bold text-gray-800 mb-4 text-center">
                 📋 報告包含哪些內容？
-            </h3>
+            </h2>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 report-features-grid">
                 <div class="flex items-start gap-3">
                     <span class="report-feature-icon flex-shrink-0 w-8 text-center text-2xl" aria-hidden="true">🎂</span>
                     <div class="min-w-0 flex-1">
-                        <h4 class="font-semibold text-gray-800">人類等值年齡</h4>
+                        <h3 class="font-semibold text-gray-800">人類等值年齡</h3>
                         <p class="text-sm text-gray-600">換算成人類年齡，更好理解毛孩的生命階段</p>
                     </div>
                 </div>
                 <div class="flex items-start gap-3">
                     <span class="report-feature-icon flex-shrink-0 w-8 text-center text-2xl" aria-hidden="true">📊</span>
                     <div class="min-w-0 flex-1">
-                        <h4 class="font-semibold text-gray-800">生命階段分析</h4>
+                        <h3 class="font-semibold text-gray-800">生命階段分析</h3>
                         <p class="text-sm text-gray-600">了解目前處於幼年、成年或熟齡期</p>
                     </div>
                 </div>
                 <div class="flex items-start gap-3">
                     <span class="report-feature-icon flex-shrink-0 w-8 text-center text-2xl" aria-hidden="true">♥</span>
                     <div class="min-w-0 flex-1">
-                        <h4 class="font-semibold text-gray-800">健康度參考</h4>
+                        <h3 class="font-semibold text-gray-800">健康度參考</h3>
                         <p class="text-sm text-gray-600">綜合品種、年齡、體重、體型、性別計算，以 5 級愛心呈現並有對應建議與稱讚</p>
                     </div>
                 </div>
                 <div class="flex items-start gap-3">
                     <span class="report-feature-icon flex-shrink-0 w-8 text-center text-2xl" aria-hidden="true">🍲</span>
                     <div class="min-w-0 flex-1">
-                        <h4 class="font-semibold text-gray-800">飲食建議</h4>
+                        <h3 class="font-semibold text-gray-800">飲食建議</h3>
                         <p class="text-sm text-gray-600">每日熱量、乾糧與飲水參考區間</p>
                     </div>
                 </div>
                 <div class="flex items-start gap-3">
                     <span class="report-feature-icon flex-shrink-0 w-8 text-center text-2xl" aria-hidden="true">💊</span>
                     <div class="min-w-0 flex-1">
-                        <h4 class="font-semibold text-gray-800">健康提醒</h4>
+                        <h3 class="font-semibold text-gray-800">健康提醒</h3>
                         <p class="text-sm text-gray-600">依生命階段與勾選的健康狀況（如腎病、愛滋貓等）提供重點保健建議</p>
                     </div>
                 </div>
                 <div class="flex items-start gap-3">
                     <span class="report-feature-icon flex-shrink-0 w-8 text-center text-2xl" aria-hidden="true">🏥</span>
                     <div class="min-w-0 flex-1">
-                        <h4 class="font-semibold text-gray-800">健檢頻率</h4>
+                        <h3 class="font-semibold text-gray-800">健檢頻率</h3>
                         <p class="text-sm text-gray-600">建議的例行健康檢查間隔</p>
                     </div>
                 </div>
@@ -551,9 +648,9 @@
 
         <!-- CTA 區塊 -->
         <div class="bg-white rounded-xl shadow-lg p-6 md:p-8 text-center">
-            <h3 class="text-2xl font-bold text-gray-800 mb-3">
+            <h2 class="text-2xl font-bold text-gray-800 mb-3">
                 想為毛孩挑選更適合的用品？
-            </h3>
+            </h2>
             <p class="text-gray-600 mb-6">
                 歡迎到宜加寵物門市，我們提供各年齡階段的寵物用品與營養建議
             </p>
@@ -593,25 +690,5 @@
     <script src="assets/js/health-report-generator.js?v=20260130"></script>
     <script src="assets/js/health-report-ui.js?v=20260130"></script>
 
-    <!-- Schema.org Structured Data -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "一鍵毛孩健康小幫手",
-      "applicationCategory": "HealthApplication",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "TWD"
-      },
-      "description": "免費的寵物健康報告生成工具，提供年齡換算、健康度參考、飲食建議與健康提醒。",
-      "provider": {
-        "@type": "Organization",
-        "name": "宜加寵物生活館",
-        "url": "https://yichai-tw.github.io/"
-      }
-    }
-    </script>
 </body>
 </html>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- OG 分享圖原始檔（1200×630）。修改後執行 python scripts/build_og_image.py 重新輸出 og-image.jpg -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="宜加寵物生活館，1999 年創立的新北市寵物用品連鎖店">
+  <style>
+    text { font-family: "Noto Serif TC", "Microsoft JhengHei", serif; }
+  </style>
+
+  <!-- 底色：左側文字區、右側品牌橘圓弧 -->
+  <rect width="1200" height="630" fill="#FFFFFF"/>
+  <circle cx="1090" cy="315" r="452" fill="#E88A3F"/>
+  <circle cx="1110" cy="315" r="430" fill="#DF7621"/>
+
+  <!-- Logo -->
+  <image href="../yichai-petshop-logo.png" x="742" y="115" width="400" height="400"/>
+
+  <!-- 主標與說明 -->
+  <text x="72" y="184" font-size="100" font-weight="900" fill="#231815">宜加寵物</text>
+  <text x="72" y="302" font-size="100" font-weight="900" fill="#231815">生活館</text>
+  <text x="74" y="396" font-size="34" font-weight="700" fill="#A84C0B">飼料・零食・玩具・保健用品</text>
+  <text x="74" y="452" font-size="28" font-weight="600" fill="#2C3E50">1999 年創立的新北市寵物用品連鎖店</text>
+  <text x="74" y="556" font-size="24" font-weight="600" fill="#2C3E50">yichai-tw.github.io</text>
+</svg>

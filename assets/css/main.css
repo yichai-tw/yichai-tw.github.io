@@ -143,3 +143,70 @@ h2 {
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(223, 118, 33, 0.3);
 }
+
+/* 首頁：合作品牌文字清單 */
+.brand-name-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 24px;
+  list-style: none;
+  padding: 0;
+  color: #4B5563;
+}
+
+/* 首頁：常見問題 */
+.faq-item {
+  border-bottom: 1px solid #E8DDD4;
+}
+
+.faq-item summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 4px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-right: 4px;
+  border: solid var(--primary-color);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.faq-item[open] summary::after {
+  transform: rotate(-135deg);
+}
+
+.faq-item summary:hover h3 {
+  color: var(--primary-dark);
+}
+
+.faq-item h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1F2937;
+}
+
+.faq-item p {
+  padding: 0 4px 16px;
+  font-size: 0.95rem;
+  color: #4B5563;
+  overflow-wrap: anywhere;
+}
+
+.faq-item a {
+  color: var(--primary-dark);
+  text-decoration: underline;
+}
